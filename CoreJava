@@ -1,0 +1,777 @@
+// ================================================
+// CORE JAVA COMPLETE SYLLABUS - NARESH IT STYLE
+// ================================================
+
+// MODULE 1: JAVA FUNDAMENTALS
+// ===========================
+
+// 1.1 Java Introduction
+/*
+Java Definition: High-level, object-oriented, platform-independent language
+Features: Simple, OOP, Platform Independent, Robust, Secure, Multithreaded
+JDK = JRE + Development Tools
+JRE = JVM + Libraries  
+JVM = Bytecode Execution Engine
+*/
+
+// 1.2 Data Types
+// Primitive Data Types (8 Types)
+byte b = 10;                    // 1 byte, -128 to 127
+short s = 100;                  // 2 bytes, -32768 to 32767
+int i = 1000;                   // 4 bytes, -2^31 to 2^31-1
+long l = 10000L;                // 8 bytes, -2^63 to 2^63-1
+float f = 10.5f;                // 4 bytes, 6-7 decimal digits
+double d = 10.55555;            // 8 bytes, 15-16 decimal digits
+char c = 'A';                   // 2 bytes, 0 to 65535
+boolean bool = true;            // true/false, JVM dependent
+
+// Non-Primitive Data Types
+String str = "Hello";
+int[] arr = {1,2,3};
+Object obj = new Object();
+
+// 1.3 Variables
+class VariableTypes {
+    // Instance Variable - Heap memory
+    int instanceVar = 10;
+    
+    // Static Variable - Method Area  
+    static String staticVar = "Static";
+    
+    void method() {
+        // Local Variable - Stack memory
+        int localVar = 20;
+        System.out.println(instanceVar + " " + staticVar + " " + localVar);
+    }
+}
+
+// 1.4 Type Casting
+class TypeCasting {
+    void implicitCasting() {
+        // Automatic - Smaller to Larger
+        int i = 100;
+        long l = i;        // Automatic
+        double d = i;      // Automatic
+    }
+    
+    void explicitCasting() {
+        // Manual - Larger to Smaller (Data Loss Possible)
+        double d = 100.04;
+        int i = (int) d;   // i = 100 (data loss)
+        float f = (float) d;
+    }
+}
+
+// 1.5 Operators
+class Operators {
+    void arithmetic() {
+        int a = 10, b = 3;
+        System.out.println(a + b);  // 13
+        System.out.println(a - b);  // 7
+        System.out.println(a * b);  // 30
+        System.out.println(a / b);  // 3
+        System.out.println(a % b);  // 1
+    }
+    
+    void relational() {
+        int x = 10, y = 20;
+        System.out.println(x == y); // false
+        System.out.println(x != y); // true
+        System.out.println(x > y);  // false
+        System.out.println(x < y);  // true
+    }
+    
+    void logical() {
+        boolean a = true, b = false;
+        System.out.println(a && b); // false
+        System.out.println(a || b); // true  
+        System.out.println(!a);     // false
+    }
+}
+
+// 1.6 Control Statements
+class ControlStatements {
+    void ifElse() {
+        int marks = 85;
+        if(marks >= 90) {
+            System.out.println("Grade A");
+        } else if(marks >= 75) {
+            System.out.println("Grade B");
+        } else if(marks >= 60) {
+            System.out.println("Grade C");
+        } else {
+            System.out.println("Grade D");
+        }
+    }
+    
+    void switchCase() {
+        int day = 3;
+        switch(day) {
+            case 1: System.out.println("Monday"); break;
+            case 2: System.out.println("Tuesday"); break;
+            case 3: System.out.println("Wednesday"); break;
+            default: System.out.println("Invalid day");
+        }
+    }
+    
+    void loops() {
+        // for loop
+        for(int i=1; i<=5; i++) {
+            System.out.println(i);
+        }
+        
+        // while loop
+        int j = 1;
+        while(j <= 5) {
+            System.out.println(j);
+            j++;
+        }
+        
+        // do-while loop
+        int k = 1;
+        do {
+            System.out.println(k);
+            k++;
+        } while(k <= 5);
+    }
+}
+
+// ================================================
+// MODULE 2: OBJECT ORIENTED PROGRAMMING (OOPS)
+// ================================================
+
+// 2.1 Class and Object
+class Student {
+    // Instance variables
+    String name;
+    int age;
+    
+    // Constructor
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+    
+    // Method
+    void display() {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+}
+
+// Object Creation
+Student s1 = new Student("John", 20);
+s1.display();
+
+// 2.2 Constructors
+class ConstructorTypes {
+    // Default Constructor
+    ConstructorTypes() {
+        System.out.println("Default Constructor");
+    }
+    
+    // Parameterized Constructor
+    ConstructorTypes(String name) {
+        System.out.println("Parameterized: " + name);
+    }
+    
+    // Copy Constructor
+    ConstructorTypes(ConstructorTypes obj) {
+        System.out.println("Copy Constructor");
+    }
+}
+
+// 2.3 this keyword
+class ThisDemo {
+    String name;
+    int age;
+    
+    ThisDemo(String name, int age) {
+        this.name = name;    // Refer instance variable
+        this.age = age;
+    }
+    
+    void display() {
+        System.out.println(this.name + " " + this.age);
+    }
+}
+
+// 2.4 static keyword
+class StaticDemo {
+    // Static variable
+    static int count = 0;
+    
+    // Instance variable
+    int id;
+    
+    // Static block
+    static {
+        System.out.println("Static block executed");
+    }
+    
+    // Static method
+    static void displayCount() {
+        System.out.println("Count: " + count);
+    }
+    
+    // Instance method
+    void displayId() {
+        System.out.println("ID: " + id);
+    }
+}
+
+// 2.5 Inheritance
+// Parent class
+class Animal {
+    String name;
+    
+    void eat() {
+        System.out.println("Animal is eating");
+    }
+}
+
+// Child class - Single Inheritance
+class Dog extends Animal {
+    String breed;
+    
+    void bark() {
+        System.out.println("Dog is barking");
+    }
+    
+    // Method Overriding
+    @Override
+    void eat() {
+        System.out.println("Dog is eating");
+    }
+}
+
+// Multilevel Inheritance
+class BabyDog extends Dog {
+    void weep() {
+        System.out.println("Baby dog is weeping");
+    }
+}
+
+// 2.6 Polymorphism
+class Polymorphism {
+    // Compile-time Polymorphism (Method Overloading)
+    void show() {
+        System.out.println("No parameters");
+    }
+    
+    void show(int a) {
+        System.out.println("With int: " + a);
+    }
+    
+    void show(String s) {
+        System.out.println("With String: " + s);
+    }
+}
+
+// Runtime Polymorphism
+class Parent {
+    void show() {
+        System.out.println("Parent show");
+    }
+}
+
+class Child extends Parent {
+    @Override
+    void show() {
+        System.out.println("Child show");
+    }
+}
+
+// 2.7 Abstraction
+// Abstract class
+abstract class Vehicle {
+    String model;
+    
+    // Concrete method
+    void start() {
+        System.out.println("Vehicle starting...");
+    }
+    
+    // Abstract method
+    abstract void stop();
+}
+
+class Car extends Vehicle {
+    @Override
+    void stop() {
+        System.out.println("Car stopped");
+    }
+}
+
+// Interface
+interface Payment {
+    // Abstract method
+    void processPayment(double amount);
+    
+    // Default method (Java 8+)
+    default void refund(double amount) {
+        System.out.println("Refunding: " + amount);
+    }
+    
+    // Static method (Java 8+)
+    static void displayCurrency() {
+        System.out.println("Currency: INR");
+    }
+}
+
+class CreditCardPayment implements Payment {
+    @Override
+    public void processPayment(double amount) {
+        System.out.println("Processing credit card: " + amount);
+    }
+}
+
+// 2.8 Encapsulation
+class BankAccount {
+    // Private data - data hiding
+    private double balance;
+    private String accountNumber;
+    
+    // Public methods - controlled access
+    public double getBalance() {
+        return balance;
+    }
+    
+    public void deposit(double amount) {
+        if(amount > 0) {
+            balance += amount;
+        }
+    }
+    
+    public void withdraw(double amount) {
+        if(amount > 0 && amount <= balance) {
+            balance -= amount;
+        }
+    }
+}
+
+// ================================================
+// MODULE 3: PACKAGES AND ARRAYS
+// ================================================
+
+// 3.1 Packages
+/*
+Built-in Packages:
+- java.lang (automatically imported)
+- java.util (collections, date)
+- java.io (input/output)
+- java.net (networking)
+
+User-defined Packages:
+package com.nareshit.corejava;
+*/
+
+// 3.2 Arrays
+class ArrayDemo {
+    void singleDimensional() {
+        // Declaration and initialization
+        int[] arr1 = new int[5];
+        int[] arr2 = {1,2,3,4,5};
+        
+        // Accessing elements
+        arr1[0] = 10;
+        System.out.println(arr2[2]); // 3
+        
+        // Traversal
+        for(int i=0; i<arr2.length; i++) {
+            System.out.println(arr2[i]);
+        }
+        
+        // Enhanced for loop
+        for(int num : arr2) {
+            System.out.println(num);
+        }
+    }
+    
+    void multiDimensional() {
+        // 2D Array
+        int[][] matrix = {
+            {1,2,3},
+            {4,5,6},
+            {7,8,9}
+        };
+        
+        // Accessing elements
+        System.out.println(matrix[0][0]); // 1
+        System.out.println(matrix[1][2]); // 6
+        
+        // Traversal
+        for(int i=0; i<matrix.length; i++) {
+            for(int j=0; j<matrix[i].length; j++) {
+                System.out.print(matrix[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+    
+    void jaggedArray() {
+        // Jagged Array - different row sizes
+        int[][] jagged = {
+            {1,2},
+            {3,4,5},
+            {6,7,8,9}
+        };
+        
+        for(int i=0; i<jagged.length; i++) {
+            for(int j=0; j<jagged[i].length; j++) {
+                System.out.print(jagged[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+// ================================================
+// MODULE 4: STRING HANDLING
+// ================================================
+
+class StringDemo {
+    void stringCreation() {
+        // String Pool
+        String s1 = "Hello";
+        String s2 = "Hello";
+        String s3 = new String("Hello");
+        
+        System.out.println(s1 == s2);     // true (same reference)
+        System.out.println(s1 == s3);     // false (different references)
+        System.out.println(s1.equals(s3)); // true (same content)
+    }
+    
+    void stringMethods() {
+        String str = "Hello World";
+        
+        System.out.println(str.length());        // 11
+        System.out.println(str.charAt(1));       // 'e'
+        System.out.println(str.substring(6));    // "World"
+        System.out.println(str.substring(0,5));  // "Hello"
+        System.out.println(str.indexOf('o'));    // 4
+        System.out.println(str.lastIndexOf('o')); // 7
+        System.out.println(str.toUpperCase());   // "HELLO WORLD"
+        System.out.println(str.toLowerCase());   // "hello world"
+        System.out.println(str.trim());          // removes spaces
+        System.out.println(str.replace('l', 'L')); // "HeLLo WorLd"
+        System.out.println(str.startsWith("Hello")); // true
+        System.out.println(str.endsWith("World"));   // true
+    }
+}
+
+// StringBuffer - Mutable, Thread-safe
+class StringBufferDemo {
+    void demo() {
+        StringBuffer sb = new StringBuffer("Hello");
+        sb.append(" World");
+        sb.insert(5, " Java");
+        sb.replace(0, 5, "Hi");
+        sb.delete(2, 4);
+        sb.reverse();
+        System.out.println(sb.toString());
+    }
+}
+
+// StringBuilder - Mutable, Not thread-safe, Faster
+class StringBuilderDemo {
+    void demo() {
+        StringBuilder sb = new StringBuilder("Hello");
+        sb.append(" World");
+        System.out.println(sb.toString());
+    }
+}
+
+// ================================================
+// MODULE 5: EXCEPTION HANDLING
+// ================================================
+
+class ExceptionHandling {
+    void tryCatch() {
+        try {
+            int a = 10 / 0; // ArithmeticException
+        } catch(ArithmeticException e) {
+            System.out.println("Cannot divide by zero: " + e.getMessage());
+        } finally {
+            System.out.println("Finally block always executes");
+        }
+    }
+    
+    void multipleCatch() {
+        try {
+            int[] arr = new int[5];
+            arr[10] = 100; // ArrayIndexOutOfBoundsException
+        } catch(ArithmeticException e) {
+            System.out.println("Arithmetic exception");
+        } catch(ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array index exception");
+        } catch(Exception e) {
+            System.out.println("Generic exception");
+        }
+    }
+    
+    void throwExample() throws Exception {
+        // throw - explicitly throw exception
+        throw new Exception("Custom exception");
+    }
+}
+
+// Custom Exception
+class InvalidAgeException extends Exception {
+    InvalidAgeException(String message) {
+        super(message);
+    }
+}
+
+class AgeValidator {
+    void validateAge(int age) throws InvalidAgeException {
+        if(age < 18) {
+            throw new InvalidAgeException("Age must be 18 or above");
+        }
+    }
+}
+
+// Try-with-resources (Java 7+)
+class TryWithResources {
+    void demo() {
+        // Automatically closes resources
+        try(java.io.FileReader fr = new java.io.FileReader("file.txt")) {
+            // read from file
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
+        // fr automatically closed here
+    }
+}
+
+// ================================================
+// MODULE 6: MULTITHREADING
+// ================================================
+
+// Thread by extending Thread class
+class MyThread extends Thread {
+    public void run() {
+        for(int i=1; i<=5; i++) {
+            System.out.println(Thread.currentThread().getName() + " - " + i);
+            try {
+                Thread.sleep(1000);
+            } catch(InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+// Thread by implementing Runnable interface
+class MyRunnable implements Runnable {
+    public void run() {
+        for(int i=1; i<=5; i++) {
+            System.out.println(Thread.currentThread().getName() + " - " + i);
+        }
+    }
+}
+
+class ThreadDemo {
+    void threadCreation() {
+        // Method 1: Extending Thread
+        MyThread t1 = new MyThread();
+        t1.start();
+        
+        // Method 2: Implementing Runnable
+        Thread t2 = new Thread(new MyRunnable());
+        t2.start();
+        
+        // Method 3: Lambda expression (Java 8+)
+        Thread t3 = new Thread(() -> {
+            for(int i=1; i<=5; i++) {
+                System.out.println("Lambda Thread: " + i);
+            }
+        });
+        t3.start();
+    }
+}
+
+// Thread Synchronization
+class Counter {
+    private int count = 0;
+    
+    // Synchronized method
+    public synchronized void increment() {
+        count++;
+    }
+    
+    // Synchronized block
+    public void decrement() {
+        synchronized(this) {
+            count--;
+        }
+    }
+    
+    public int getCount() {
+        return count;
+    }
+}
+
+// Inter-thread Communication
+class SharedResource {
+    private int data;
+    private boolean available = false;
+    
+    public synchronized void produce(int value) throws InterruptedException {
+        while(available) {
+            wait(); // Wait for consumer to consume
+        }
+        data = value;
+        available = true;
+        notify(); // Notify consumer
+    }
+    
+    public synchronized int consume() throws InterruptedException {
+        while(!available) {
+            wait(); // Wait for producer to produce
+        }
+        available = false;
+        notify(); // Notify producer
+        return data;
+    }
+}
+
+// ================================================
+// MODULE 7: COLLECTION FRAMEWORK
+// ================================================
+
+import java.util.*;
+
+class CollectionDemo {
+    void listDemo() {
+        // ArrayList
+        List<String> arrayList = new ArrayList<>();
+        arrayList.add("Apple");
+        arrayList.add("Banana");
+        arrayList.add("Cherry");
+        System.out.println("ArrayList: " + arrayList);
+        
+        // LinkedList
+        List<String> linkedList = new LinkedList<>();
+        linkedList.add("Dog");
+        linkedList.add("Cat");
+        linkedList.add("Elephant");
+        System.out.println("LinkedList: " + linkedList);
+        
+        // Vector
+        List<String> vector = new Vector<>();
+        vector.add("Red");
+        vector.add("Green");
+        vector.add("Blue");
+        System.out.println("Vector: " + vector);
+    }
+    
+    void setDemo() {
+        // HashSet - No order, no duplicates
+        Set<String> hashSet = new HashSet<>();
+        hashSet.add("Apple");
+        hashSet.add("Banana");
+        hashSet.add("Apple"); // Duplicate, not added
+        System.out.println("HashSet: " + hashSet);
+        
+        // LinkedHashSet - Insertion order
+        Set<String> linkedHashSet = new LinkedHashSet<>();
+        linkedHashSet.add("Zebra");
+        linkedHashSet.add("Apple");
+        linkedHashSet.add("Banana");
+        System.out.println("LinkedHashSet: " + linkedHashSet);
+        
+        // TreeSet - Sorted order
+        Set<String> treeSet = new TreeSet<>();
+        treeSet.add("Zebra");
+        treeSet.add("Apple");
+        treeSet.add("Banana");
+        System.out.println("TreeSet: " + treeSet);
+    }
+    
+    void mapDemo() {
+        // HashMap - No order
+        Map<Integer, String> hashMap = new HashMap<>();
+        hashMap.put(1, "Apple");
+        hashMap.put(2, "Banana");
+        hashMap.put(3, "Cherry");
+        System.out.println("HashMap: " + hashMap);
+        
+        // LinkedHashMap - Insertion order
+        Map<Integer, String> linkedHashMap = new LinkedHashMap<>();
+        linkedHashMap.put(3, "Cherry");
+        linkedHashMap.put(1, "Apple");
+        linkedHashMap.put(2, "Banana");
+        System.out.println("LinkedHashMap: " + linkedHashMap);
+        
+        // TreeMap - Sorted by keys
+        Map<Integer, String> treeMap = new TreeMap<>();
+        treeMap.put(3, "Cherry");
+        treeMap.put(1, "Apple");
+        treeMap.put(2, "Banana");
+        System.out.println("TreeMap: " + treeMap);
+        
+        // Hashtable - Synchronized
+        Map<Integer, String> hashtable = new Hashtable<>();
+        hashtable.put(1, "Apple");
+        hashtable.put(2, "Banana");
+        System.out.println("Hashtable: " + hashtable);
+    }
+    
+    void queueDemo() {
+        // PriorityQueue
+        Queue<String> priorityQueue = new PriorityQueue<>();
+        priorityQueue.add("Apple");
+        priorityQueue.add("Banana");
+        priorityQueue.add("Cherry");
+        System.out.println("PriorityQueue: " + priorityQueue);
+        
+        // ArrayDeque
+        Deque<String> arrayDeque = new ArrayDeque<>();
+        arrayDeque.addFirst("First");
+        arrayDeque.addLast("Last");
+        arrayDeque.offer("Offer");
+        System.out.println("ArrayDeque: " + arrayDeque);
+    }
+}
+
+// Comparable vs Comparator
+class Student implements Comparable<Student> {
+    String name;
+    int age;
+    
+    Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+     
+    // Natural ordering by age (Comparable)
+    @Override
+    public int compareTo(Student other) {
+        return Integer.compare(this.age, other.age);
+    }
+    
+    @Override
+    public String toString() {
+        return name + "(" + age + ")";
+    }
+}
+
+// Custom Comparator for name
+class NameComparator implements Comparator<Student> {
+    @Override
+    public int compare(Student s1, Student s2) {
+        return s1.name.compareTo(s2.name);
+    }
+}
+
+// ================================================
+// MODULE 8: I/O STREAMS
+// ================================================
+
+import java.io.*;
+
+class IOStreams {
+    void byteStreams() throws IOException {
+        // FileInputStream and FileOutputStream
+        try(FileInputStream fis = new FileInputStream("input.txt");
+            FileOutputStream fos = new FileOutputStream
